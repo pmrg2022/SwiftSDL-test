@@ -26,29 +26,16 @@ let package = Package(
     ],
 
     targets: [
-
-        // SDL3 binary framework
-
         .binaryTarget(
             name: "SDL3",
             path: "Dependencies/SDL3.xcframework"
         ),
 
-        // C bridge
-
         .target(
             name: "CSDL",
             dependencies: ["SDL3"],
-            path: "Dependencies/CSDL",
-            cSettings: [
-                .headerSearchPath(
-                    "Sources/SDL3.xcframework/ios-arm64/Headers",
-                    .when(platforms: [.iOS])
-                )
-            ]
+            path: "Dependencies/CSDL"
         ),
-
-        // Swift wrapper
 
         .target(
             name: "SwiftSDL",
